@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — CampusTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <span class="brand-name">CampusTrack</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="menu">
+        <!-- populated by JS based on role -->
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-head">
+      <div class="container">
+        <div class="page-head-inner">
+          <div>
+            <span class="eyebrow">Attendance archive</span>
+            <h1>Reports</h1>
+            <p>Filter by date or course. Click any session for the full attendee list.</p>
+          </div>
+          <button id="exportCsv" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container" id="reportsContent" style="padding-top:2rem; padding-bottom:4rem;">
+      <div class="metric-grid" id="reportsSummary"></div>
+
+      <div class="chart-card fade-up">
+        <div class="chart-head">
+          <h4>Attendance by session</h4>
+          <span style="font-size:0.78rem; color:var(--ink-mid);  font-family:var(--sans);">across all courses</span>
+        </div>
+        <div id="attendanceChart"></div>
+      </div>
+
+      <div class="filters">
+        <div class="form-group">
+          <label for="dateFrom">From</label>
+          <input type="date" id="dateFrom">
+        </div>
+        <div class="form-group">
+          <label for="dateTo">To</label>
+          <input type="date" id="dateTo">
+        </div>
+        <div class="form-group">
+          <label for="courseFilter">Course contains</label>
+          <input type="text" id="courseFilter" placeholder="e.g. project">
+        </div>
+        <button id="clearFilters" class="btn btn-sm btn-ghost">Clear</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Course</th>
+              <th>Code</th>
+              <th>Attendees</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="reportsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="reportDetailView"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand-block">
+        <a href="index.html" class="brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <span class="brand-name">CampusTrack</span>
+        </a>
+        <p class="footer-tag">Attendance tracking, redesigned. Replace the paper register with a 30-second sign-in.</p>
+      </div>
+
+      <div>
+        <h5>For Students</h5>
+        <ul>
+          <li><a href="student-login.html">Student sign in</a></li>
+          <li><a href="student-signup.html">Create student account</a></li>
+          <li><a href="attend.html">Mark attendance</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>For Lecturers</h5>
+        <ul>
+          <li><a href="lecturer-login.html">Lecturer sign in</a></li>
+          <li><a href="lecturer-signup.html">Create lecturer account</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-credit">&copy; 2026 CampusTrack &middot; Built by <strong>Brenden Nambala</strong> &amp; <strong>Kevin Shipanga</strong></div>
+      <div class="footer-version">
+        <span class="footer-version-dot"></span>
+        v1.0
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

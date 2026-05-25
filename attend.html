@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mark attendance — CampusTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <span class="brand-name">CampusTrack</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="menu">
+        <!-- populated by JS based on role -->
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="section">
+      <div class="container-tight">
+
+        <div id="attendFormWrapper">
+          <div class="auth-box student-themed fade-up">
+            <div class="auth-head">
+              <div class="auth-mark green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+              <h2 id="studentGreeting">Mark attendance</h2>
+              <p>Enter the code your lecturer shared.</p>
+            </div>
+
+            <div class="auth-body">
+              <div id="attendAlert"></div>
+              <form id="attendForm" novalidate>
+                <div class="form-group">
+                  <label for="sessionCode">Session code</label>
+                  <input type="text" id="sessionCode" placeholder="A B C 1 2 3" maxlength="6" required autocomplete="off" style="text-transform:uppercase; letter-spacing:0.3em; font-weight:700; font-size:1.5rem; font-family:var(--mono); text-align:center; padding:1rem; color:var(--green-deep); border-color:var(--green-mid);">
+                  <p class="form-hint" style="text-align:center;">Six characters &middot; letters and numbers &middot; expires after 5 minutes</p>
+                </div>
+
+                <div style="background:var(--cream); border:1px solid var(--line); border-radius:6px; padding:0.85rem 1rem; margin-bottom:1.25rem;">
+                  <div style="color:var(--ink-mid); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; font-weight:700; margin-bottom:0.3rem;">Signing in as</div>
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong style="color:var(--green-deep); font-family:var(--sans); font-weight:600;" id="signingInAsName"></strong>
+                    <span class="code-pill" id="signingInAsNum"></span>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  Sign me in
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div id="attendSuccess" class="hidden">
+          <div class="success-card fade-up">
+            <div class="success-banner">
+              <div class="success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h2>You're signed in</h2>
+              <p>Your attendance has been recorded</p>
+            </div>
+
+            <div class="success-details">
+              <div class="success-course-block">
+                <div class="success-course" id="successCourse"></div>
+                <div class="success-date" id="successDate"></div>
+              </div>
+
+              <div class="success-meta-grid">
+                <div>
+                  <div class="label">Student</div>
+                  <div class="value" id="successName"></div>
+                </div>
+                <div>
+                  <div class="label">Signed in at</div>
+                  <div class="value" id="successTime"></div>
+                </div>
+              </div>
+
+              <button id="markAnother" class="btn btn-ghost btn-block">Mark another session</button>
+              <a href="student-history.html" class="btn btn-text btn-block" style="margin-top:0.5rem;">View my attendance history &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand-block">
+        <a href="index.html" class="brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <span class="brand-name">CampusTrack</span>
+        </a>
+        <p class="footer-tag">Attendance tracking, redesigned. Replace the paper register with a 30-second sign-in.</p>
+      </div>
+
+      <div>
+        <h5>For Students</h5>
+        <ul>
+          <li><a href="student-login.html">Student sign in</a></li>
+          <li><a href="student-signup.html">Create student account</a></li>
+          <li><a href="attend.html">Mark attendance</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>For Lecturers</h5>
+        <ul>
+          <li><a href="lecturer-login.html">Lecturer sign in</a></li>
+          <li><a href="lecturer-signup.html">Create lecturer account</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-credit">&copy; 2026 CampusTrack &middot; Built by <strong>Brenden Nambala</strong> &amp; <strong>Kevin Shipanga</strong></div>
+      <div class="footer-version">
+        <span class="footer-version-dot"></span>
+        v1.0
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

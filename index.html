@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusTrack — Attendance, automated.</title>
+  <meta name="description" content="Stop wasting class time on the paper register. CampusTrack lets students sign in with a 6-character code in seconds.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <span class="brand-name">CampusTrack</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="menu">
+        <!-- populated by JS based on role -->
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero text-center">
+      <div class="container-narrow hero-inner">
+        <span class="eyebrow center fade-up">Attendance · Reinvented</span>
+        <h1 class="fade-up fade-up-delay-1">
+          Attendance,
+          <em>automated.</em>
+        </h1>
+        <p class="hero-lead fade-up fade-up-delay-2">
+          Stop wasting class time on the paper register. Generate a six-character code, students sign in from their phones, and reports are ready the moment class ends.
+        </p>
+      </div>
+
+      <div class="container fade-up fade-up-delay-3">
+        <div class="role-grid">
+          <a href="student-login.html" class="role-card">
+            <div class="role-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <span class="role-card-tag">For Students</span>
+            <h3>Mark your attendance</h3>
+            <p class="role-card-desc">A 30-second sign-in. No paper, no roll call, no fuss.</p>
+            <ul class="role-card-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Sign up once with your student number
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Enter the lecturer's code on your phone
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                See your attendance history any time
+              </li>
+            </ul>
+            <span class="role-card-cta">
+              Continue as student
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </a>
+
+          <a href="lecturer-login.html" class="role-card lecturer">
+            <div class="role-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <span class="role-card-tag">For Lecturers</span>
+            <h3>Manage your sessions</h3>
+            <p class="role-card-desc">Generate codes, track attendance live, export reports in one click.</p>
+            <ul class="role-card-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Generate a code that expires in 5 minutes
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Watch students sign in as they arrive
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Filter, search, and export to CSV
+              </li>
+            </ul>
+            <span class="role-card-cta">
+              Continue as lecturer
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-band">
+      <div class="stats-band-inner">
+        <div class="stat-block">
+          <div class="stat-block-num">30s</div>
+          <div class="stat-block-label">Average sign-in time per student</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-block-num">5min</div>
+          <div class="stat-block-label">Window before codes expire</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-block-num">100%</div>
+          <div class="stat-block-label">Digital records, no paper</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-block-num">1-click</div>
+          <div class="stat-block-label">CSV export for term reconciliation</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow center">How it works</span>
+          <h2>Three steps. Under a minute.</h2>
+          <p>The simplest possible flow. Lecturer creates the code. Students enter it. Reports update in real time.</p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-card-num">i.</div>
+            <h3>Create the session</h3>
+            <p>The lecturer signs in to the dashboard, enters the course name, and gets a unique 6-character code that works for 5 minutes.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card-num">ii.</div>
+            <h3>Students sign in</h3>
+            <p>Students enter the code on their phones. One tap, they're marked present. No paper, no roll call, no errors.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card-num">iii.</div>
+            <h3>Reports, instantly</h3>
+            <p>Filter by date or course. Export to CSV in one click. End-of-term reconciliation in minutes, not days.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand-block">
+        <a href="index.html" class="brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <span class="brand-name">CampusTrack</span>
+        </a>
+        <p class="footer-tag">Attendance tracking, redesigned. Replace the paper register with a 30-second sign-in.</p>
+      </div>
+
+      <div>
+        <h5>For Students</h5>
+        <ul>
+          <li><a href="student-login.html">Student sign in</a></li>
+          <li><a href="student-signup.html">Create student account</a></li>
+          <li><a href="attend.html">Mark attendance</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>For Lecturers</h5>
+        <ul>
+          <li><a href="lecturer-login.html">Lecturer sign in</a></li>
+          <li><a href="lecturer-signup.html">Create lecturer account</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-credit">&copy; 2026 CampusTrack &middot; Built by <strong>Brenden Nambala</strong> &amp; <strong>Kevin Shipanga</strong></div>
+      <div class="footer-version">
+        <span class="footer-version-dot"></span>
+        v1.0
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

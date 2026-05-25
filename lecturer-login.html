@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecturer sign in — CampusTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <span class="brand-name">CampusTrack</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="menu">
+        <!-- populated by JS based on role -->
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="section">
+      <div class="container-tight">
+        <div id="authContainer">
+          <div class="auth-box lecturer-themed fade-up">
+            <div class="auth-head">
+              <div class="auth-mark gold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </div>
+              <h2>Lecturer sign in</h2>
+              <p>Access your dashboard, sessions, and reports.</p>
+            </div>
+
+            <div class="auth-body">
+              <div id="lecturerAlert"></div>
+              <form id="lecturerLoginForm" novalidate>
+                <div class="form-group">
+                  <label for="lEmail">Email address</label>
+                  <input type="email" id="lEmail" placeholder="you@yourcollege.com" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                  <label for="lPassword">Password</label>
+                  <input type="password" id="lPassword" placeholder="Enter your password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-gold btn-block">Sign in</button>
+              </form>
+
+              <div class="alert alert-info" style="margin-top:1.25rem; font-size:0.85rem;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span><strong>Demo:</strong> <code>demo@campustrack.app</code> &middot; <code>demo1234</code></span>
+              </div>
+            </div>
+
+            <div class="auth-foot">
+              New here? <a href="lecturer-signup.html">Create a lecturer account &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-center text-muted mt-2" style="font-size:0.85rem;">
+          Are you a student? <a href="student-login.html" style="color:var(--green-mid); font-weight:600;">Sign in here</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand-block">
+        <a href="index.html" class="brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <span class="brand-name">CampusTrack</span>
+        </a>
+        <p class="footer-tag">Attendance tracking, redesigned. Replace the paper register with a 30-second sign-in.</p>
+      </div>
+
+      <div>
+        <h5>For Students</h5>
+        <ul>
+          <li><a href="student-login.html">Student sign in</a></li>
+          <li><a href="student-signup.html">Create student account</a></li>
+          <li><a href="attend.html">Mark attendance</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>For Lecturers</h5>
+        <ul>
+          <li><a href="lecturer-login.html">Lecturer sign in</a></li>
+          <li><a href="lecturer-signup.html">Create lecturer account</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-credit">&copy; 2026 CampusTrack &middot; Built by <strong>Brenden Nambala</strong> &amp; <strong>Kevin Shipanga</strong></div>
+      <div class="footer-version">
+        <span class="footer-version-dot"></span>
+        v1.0
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
